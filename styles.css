@@ -100,14 +100,16 @@ table.data-table td, table.data-table th {
   left: 0; right: 0; bottom: -2px;
   height: 2px;
   background: var(--ink);
+  opacity: 0.3;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
 }
 .nav-links a .nav-no { margin-right: 0.45em; color: var(--ink-3); }
 .nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); }
 .nav-links a.is-active { color: var(--ink); }
-.nav-links a.is-active::after { transform: scaleX(1); }
+.nav-links a.is-active::after { transform: scaleX(1); opacity: 1; }
 .nav-progress {
   position: absolute;
   left: 0; bottom: -1px;
@@ -130,16 +132,16 @@ table.data-table td, table.data-table th {
   text-align: center;
 }
 .masthead > *, .hero {
-  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
 }
 body.is-loading .masthead > *, body.is-loading .hero {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(26px);
 }
-.masthead h1          { transition-delay: 0.08s; }
-.masthead .standfirst { transition-delay: 0.16s; }
-.masthead .byline     { transition-delay: 0.24s; }
-.hero                 { transition-delay: 0.34s; }
+.masthead h1          { transition-delay: 0.12s; }
+.masthead .standfirst { transition-delay: 0.24s; }
+.masthead .byline     { transition-delay: 0.36s; }
+.hero                 { transition-delay: 0.5s; }
 .kicker {
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -225,9 +227,9 @@ h2.part {
   flex-direction: column;
   justify-content: center;
   padding: 2rem 0;
-  opacity: 0.3;
-  transform: translateY(10px);
-  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  opacity: 0.22;
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
 }
 .step.is-active { opacity: 1; transform: none; }
 .step p { font-size: 1.05rem; line-height: 1.65; }
@@ -260,7 +262,7 @@ figcaption { margin-bottom: 0.4rem; }
   font-weight: 700;
   font-size: 1.02rem;
   color: var(--ink);
-  transition: opacity 0.28s var(--ease-out);
+  transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
 }
 .fig-sub {
   display: block;
@@ -268,9 +270,12 @@ figcaption { margin-bottom: 0.4rem; }
   font-size: 0.8rem;
   color: var(--ink-3);
   margin-top: 0.15rem;
-  transition: opacity 0.28s var(--ease-out);
+  transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
 }
-.fig-title.is-swapping, .fig-sub.is-swapping { opacity: 0; }
+.fig-title.is-swapping, .fig-sub.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
+}
 .fig-source {
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -314,7 +319,7 @@ figcaption { margin-bottom: 0.4rem; }
   white-space: nowrap;
   z-index: 5;
   opacity: 0;
-  transition: opacity 0.16s var(--ease-out), transform 0.14s var(--ease-out);
+  transition: opacity 0.22s var(--ease-out), transform 0.3s var(--ease-out);
 }
 .tip.is-visible { opacity: 1; }
 .tip .tip-label { color: var(--ink-3); }
@@ -534,8 +539,8 @@ table.data-table td:first-child, table.data-table th:first-child { text-align: l
 /* ── one-shot reveals (added by JS, skipped under reduced motion) ── */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.95s var(--ease-out), transform 0.95s var(--ease-out);
+  transform: translateY(36px);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
 }
 .reveal.in-view { opacity: 1; transform: none; }
 
