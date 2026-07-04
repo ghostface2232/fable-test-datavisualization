@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger of a Warming World</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="topnav" id="topnav" aria-label="Sections">
+  <span class="nav-title">The Ledger of a Warming World</span>
+  <div class="nav-links">
+    <a href="#scrolly-temp" data-sec="scrolly-temp"><span class="nav-no num">I</span>Temperature</a>
+    <a href="#scrolly-co2" data-sec="scrolly-co2"><span class="nav-no num">II</span>CO&#8322;</a>
+    <a href="#scrolly-ice" data-sec="scrolly-ice"><span class="nav-no num">III</span>Ice</a>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<header class="masthead">
+  <p class="kicker">Climate&nbsp;&middot;&nbsp;Interactive</p>
+  <h1>The Ledger of a Warming World</h1>
+  <p class="standfirst">
+    A century and a half of thermometers, six decades of air samples, and
+    forty-six years of satellites tell one continuous story. Scroll to read it,
+    number by number.
+  </p>
+  <p class="byline">By <span class="author">The Data Desk</span> &middot; <time datetime="2026-07-04">July 4, 2026</time></p>
+</header>
+
+<figure class="fullbleed hero">
+  <div class="fullbleed-media">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4FWlRHKNDsjbcrqPS1P5WL27Z/hf_20260704_011727_cd4bf395-2e66-479a-9ac4-936c07bf9b7f.png" alt="Aerial view of fractured Arctic sea ice floes drifting in dark water" width="2048" height="1152" decoding="async">
+  </div>
+  <figcaption class="fullbleed-credit">The Arctic Ocean at summer&rsquo;s end &middot; AI&#8209;generated illustration</figcaption>
+</figure>
+
+<main>
+
+  <section class="prose">
+    <p>
+      <span class="dropcap">E</span>very year, three quiet bookkeeping exercises close
+      their accounts: thermometers on land and sea are averaged into a single global
+      temperature; flasks of air from a volcano in Hawaii are assayed for carbon
+      dioxide; and satellites tally the frozen area of the Arctic Ocean at summer&rsquo;s
+      end. Each produces one number a year. None of the numbers is dramatic on its
+      own. Read as a ledger, they are the story of our time.
+    </p>
+    <p>
+      In <span class="num">2024</span>, the planet&rsquo;s surface ran
+      <span class="num emph">+1.28&nbsp;&deg;C</span> above the 1951&ndash;1980 average
+      &mdash; the warmest year in the record. The air held
+      <span class="num emph">424.6&nbsp;ppm</span> of CO&#8322;, more than at any point
+      in at least 800,000 years. And the September ice covered
+      <span class="num emph">4.28&nbsp;million&nbsp;km&sup2;</span>, about
+      two&#8209;fifths less than when the satellites first looked down.
+    </p>
+    <h2 class="part"><span class="part-no num">Part 1</span>Temperature</h2>
+    <p>
+      Start with the oldest column in the ledger. Since 1880, enough weather stations
+      and ships have reported in that scientists can reconstruct a global average
+      surface temperature for every year &mdash; expressed as an <em>anomaly</em>, the
+      difference from the 1951&ndash;1980 mean.
+    </p>
+  </section>
+
+  <!-- ══════════════ SCROLLY 1 · TEMPERATURE ══════════════ -->
+  <section class="scrolly" id="scrolly-temp" aria-label="Global temperature, scroll-driven chart">
+    <div class="steps">
+      <div class="step" data-step="0">
+        <p class="step-kicker">1880&ndash;2024</p>
+        <p>This is <strong>145 years of global temperature</strong>. The line wobbles
+        with volcanoes and El&nbsp;Ni&ntilde;o, but for nearly a century it stays within
+        about half a degree of the mid&#8209;century baseline.</p>
+      </div>
+      <div class="step" data-step="1">
+        <p class="step-kicker">The break</p>
+        <p>Around <span class="num">1970</span> the line breaks upward and never looks
+        back &mdash; warming at roughly <span class="num emph">+0.2&nbsp;&deg;C per
+        decade</span> since. Everything before it now reads like a long, flat
+        preamble.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p class="step-kicker">Year by year</p>
+        <p>Give each year its own mark. Vermilion years ran <strong>warmer</strong>
+        than the 1951&ndash;1980 baseline; gray years ran cooler. The gray simply runs
+        out: <span class="num">1976</span> is the last year the planet finished below
+        the line.</p>
+      </div>
+      <div class="step" data-step="3">
+        <p class="step-kicker">The top ten</p>
+        <p>Rank all 145 years by warmth and take the top ten. They are
+        <strong>the ten most recent years</strong>, <span class="num">2015&ndash;2024</span>
+        &mdash; a streak with no precedent anywhere else in the record.</p>
+      </div>
+      <div class="step" data-step="4">
+        <p class="step-kicker">The staircase</p>
+        <p>Average the years into decades and a staircase emerges: each of the last
+        five decades warmer than the one before. The <span class="num">2020s</span> so
+        far stand at <span class="num emph">+1.04&nbsp;&deg;C</span>.</p>
+      </div>
+    </div>
+    <div class="graphic">
+      <figure>
+        <figcaption>
+          <span class="fig-title">Global surface temperature anomaly</span>
+          <span class="fig-sub">Difference from the 1951&ndash;1980 average, in &deg;C &middot; hover for values</span>
+        </figcaption>
+        <div class="chart" id="chart-temp"></div>
+        <p class="fig-source">Source: NASA GISS Surface Temperature Analysis (GISTEMP v4)</p>
+      </figure>
+    </div>
+  </section>
+
+  <blockquote class="pullquote pullquote--photo fullbleed">
+    <div class="fullbleed-media" aria-hidden="true">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4FWlRHKNDsjbcrqPS1P5WL27Z/hf_20260704_011736_60b55239-1173-4000-9e61-356fb08da5c5.png" alt="" width="2048" height="1152" loading="lazy" decoding="async">
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <p>The ten warmest years in a century and a half of measurement are the last ten.</p>
+    <span class="fullbleed-credit">AI&#8209;generated illustration</span>
+  </blockquote>
+
+  <section class="prose">
+    <h2 class="part"><span class="part-no num">Part 2</span>Carbon dioxide</h2>
+    <p>
+      Temperature is the ledger&rsquo;s bottom line; carbon dioxide is the deposits
+      column. In 1958, Charles David Keeling began drawing air samples at the Mauna
+      Loa observatory in Hawaii, far from any smokestack. The measurement has run
+      nearly unbroken ever since &mdash; the longest continuous record of CO&#8322;
+      in the modern atmosphere.
+    </p>
+  </section>
+
+  <!-- ══════════════ SCROLLY 2 · CO₂ ══════════════ -->
+  <section class="scrolly" id="scrolly-co2" aria-label="Carbon dioxide, scroll-driven chart">
+    <div class="steps">
+      <div class="step" data-step="0">
+        <p class="step-kicker">The Keeling curve</p>
+        <p>From <span class="num">315.98&nbsp;ppm</span> in 1959 to
+        <span class="num emph">424.61&nbsp;ppm</span> in 2024 &mdash; up by a third in
+        one human lifetime. No volcano, recession, or pandemic has put a lasting kink
+        in it.</p>
+      </div>
+      <div class="step" data-step="1">
+        <p class="step-kicker">Accelerating</p>
+        <p>It isn&rsquo;t just rising &mdash; it&rsquo;s rising <strong>faster</strong>.
+        The air gained about <span class="num">0.88&nbsp;ppm</span> a year in the
+        1960s. In the 2020s so far, it gains
+        <span class="num emph">2.60&nbsp;ppm</span> a year &mdash; nearly triple the
+        pace.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p class="step-kicker">Two columns, one story</p>
+        <p>Plot each year&rsquo;s CO&#8322; against that same year&rsquo;s temperature
+        and the ledger&rsquo;s two columns move together. The vermilion cluster at the
+        top right is <span class="num">2015&ndash;2024</span> &mdash; the most CO&#8322;,
+        and the most warmth.</p>
+      </div>
+    </div>
+    <div class="graphic">
+      <figure>
+        <figcaption>
+          <span class="fig-title" id="co2-title">Atmospheric CO&#8322; at Mauna Loa</span>
+          <span class="fig-sub" id="co2-sub">Annual mean, parts per million &middot; hover for values</span>
+        </figcaption>
+        <div class="chart" id="chart-co2"></div>
+        <p class="fig-source">Source: NOAA Global Monitoring Laboratory; Scripps Institution of Oceanography</p>
+      </figure>
+    </div>
+  </section>
+
+  <blockquote class="pullquote pullquote--photo fullbleed">
+    <div class="fullbleed-media" aria-hidden="true">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4FWlRHKNDsjbcrqPS1P5WL27Z/hf_20260704_011738_6cef9ac3-ef0b-48ad-bc4d-66c9f7e91912.png" alt="" width="2048" height="1152" loading="lazy" decoding="async">
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <p>No pandemic, treaty, or recession has yet put a lasting kink in the curve.</p>
+    <span class="fullbleed-credit">AI&#8209;generated illustration</span>
+  </blockquote>
+
+  <section class="prose">
+    <h2 class="part"><span class="part-no num">Part 3</span>Arctic ice</h2>
+    <p>
+      The third column is kept from orbit. Every September, at the end of the melt
+      season, satellites measure how much of the Arctic Ocean is still frozen. It is
+      the planet&rsquo;s most visible thermometer: ice does not argue about baselines
+      &mdash; it is either there or it is not.
+    </p>
+  </section>
+
+  <!-- ══════════════ SCROLLY 3 · SEA ICE ══════════════ -->
+  <section class="scrolly" id="scrolly-ice" aria-label="Arctic sea ice, scroll-driven chart">
+    <div class="steps">
+      <div class="step" data-step="0">
+        <p class="step-kicker">1979&ndash;2024</p>
+        <p>The September minimum, year by year, since satellites began watching in
+        <span class="num">1979</span>. The line is noisy &mdash; weather moves ice
+        around &mdash; but the direction is unmistakable.</p>
+      </div>
+      <div class="step" data-step="1">
+        <p class="step-kicker">The floor drops</p>
+        <p>Against the early&#8209;satellite average of
+        <span class="num">7.09&nbsp;million&nbsp;km&sup2;</span>, the record low of
+        <span class="num emph">3.39&nbsp;million&nbsp;km&sup2;</span> in 2012 stands
+        out &mdash; less than half the ice the satellites first saw.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p class="step-kicker">What&rsquo;s missing</p>
+        <p>Chart each year as its <strong>gap below that early average</strong> and the
+        record inverts into a tally of loss. Recent Septembers run about
+        <span class="num emph">2.8&nbsp;million&nbsp;km&sup2;</span> short &mdash;
+        roughly <span class="num">40%</span> of the late&#8209;summer ice, gone.</p>
+      </div>
+    </div>
+    <div class="graphic">
+      <figure>
+        <figcaption>
+          <span class="fig-title" id="ice-title">Arctic sea&#8209;ice extent, September minimum</span>
+          <span class="fig-sub" id="ice-sub">Millions of km&sup2; &middot; hover for values</span>
+        </figcaption>
+        <div class="chart" id="chart-ice"></div>
+        <p class="fig-source">Source: National Snow and Ice Data Center, Sea Ice Index</p>
+      </figure>
+    </div>
+  </section>
+
+  <blockquote class="pullquote pullquote--photo fullbleed">
+    <div class="fullbleed-media" aria-hidden="true">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4FWlRHKNDsjbcrqPS1P5WL27Z/hf_20260704_011741_26e20dfb-06dd-4e3d-a586-5b0a69730488.png" alt="" width="2048" height="1152" loading="lazy" decoding="async">
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <p>Two&#8209;fifths of the late&#8209;summer ice has slipped out of the ledger.</p>
+    <span class="fullbleed-credit">AI&#8209;generated illustration</span>
+  </blockquote>
+
+  <section class="prose">
+    <h2 class="part"><span class="part-no num">Coda</span>Reading the whole ledger</h2>
+    <p>
+      Three instruments, three units, one direction. The thermometers say the planet
+      has warmed about <span class="num emph">1.3&nbsp;&deg;C</span> over the
+      pre&#8209;industrial baseline; the flasks say the cause is still accumulating at
+      a record pace; the satellites say the consequences are already redrawing the map.
+      The ledger does not editorialize. It only asks to be read &mdash; and, one entry
+      a year, it keeps being written.
+    </p>
+
+    <h3 class="tables-title">The data</h3>
+    <p class="tables-note">Every value in the charts above, in full. Tables are generated
+    from the same arrays that drive the graphics.</p>
+    <div id="data-tables"></div>
+
+    <footer class="endnote">
+      <p><strong>About the data.</strong> Temperature: NASA GISS Surface Temperature
+      Analysis (GISTEMP&nbsp;v4), global annual mean land&ndash;ocean anomaly vs.
+      1951&ndash;1980. CO&#8322;: NOAA Global Monitoring Laboratory / Scripps, Mauna Loa
+      annual mean. Sea ice: NSIDC Sea Ice Index, September monthly mean extent. Values
+      were transcribed for this demonstration page and may differ from the agencies&rsquo;
+      latest revisions by a few hundredths.</p>
+      <p><strong>About the page.</strong> Charts are drawn directly with D3; the only
+      animation is data transitioning between states. All figures are set in tabular
+      monospace. The photographic imagery is AI&#8209;generated illustration (Higgsfield
+      Soul), not documentary photography.</p>
+    </footer>
+  </section>
+
+</main>
+
+<script src="vendor/d3.v7.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
