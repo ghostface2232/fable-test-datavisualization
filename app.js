@@ -7,7 +7,7 @@
 /* ── shared constants & helpers ─────────────────────────── */
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DUR = REDUCED ? 0 : 950;
+const DUR = REDUCED ? 0 : 1200;
 
 /* Custom cubic-bezier ease (CSS-style), solved with Newton–Raphson:
    taut on the way in, plush on the way out. */
@@ -30,7 +30,7 @@ function cubicBezier(x1, y1, x2, y2) {
   };
 }
 const EASE = cubicBezier(0.7, 0, 0.16, 1);
-const POP = REDUCED ? EASE : d3.easeBackOut.overshoot(1.12);   // the chewy one
+const POP = REDUCED ? EASE : d3.easeBackOut.overshoot(1.35);   // the chewy one
 
 const rootStyle = getComputedStyle(document.documentElement);
 const C = {
@@ -95,7 +95,7 @@ function showTip(tip, container, px, py, rows) {
   if (wasHidden) {
     // appear in place with a soft scale pop, not a slide from the last spot
     tip.style.transition = 'none';
-    tip.style.transform = place + ' scale(0.94)';
+    tip.style.transform = place + ' scale(0.85)';
     tip.getBoundingClientRect();
     tip.style.transition = '';
   }
@@ -110,7 +110,7 @@ function swapText(el, txt) {
   setTimeout(() => {
     el.textContent = txt;
     el.classList.remove('is-swapping');
-  }, 200);
+  }, 260);
 }
 function hideTip(tip) { tip.classList.remove('is-visible'); }
 
@@ -151,7 +151,7 @@ function renderAnnos(g, specs, step, T) {
   });
   T(groups)
     .attr('opacity', d => (d.steps.includes(step) ? 1 : 0))
-    .attr('transform', d => (d.steps.includes(step) ? 'translate(0,0)' : 'translate(0,7)'));
+    .attr('transform', d => (d.steps.includes(step) ? 'translate(0,0)' : 'translate(0,16)'));
   groups.style('pointer-events', 'none');
 }
 
@@ -304,7 +304,7 @@ function tempChart() {
     if (step === 4) {
       // merge into decades, sweeping left → right
       const DT = animate
-        ? bars.transition(tr).delay(d => (decOf.get(d.year).start - 1880) / 10 * 22)
+        ? bars.transition(tr).delay(d => (decOf.get(d.year).start - 1880) / 10 * 42)
         : bars;
       DT
         .attr('x', d => x(decOf.get(d.year).start) + 1)
@@ -316,7 +316,7 @@ function tempChart() {
     } else {
       // annual columns, growing in with a left → right sweep
       const AT = animate
-        ? bars.transition(tr).delay((d, i) => (show ? Math.min(i * 2.2, 330) : 0))
+        ? bars.transition(tr).delay((d, i) => (show ? Math.min(i * 3.6, 540) : 0))
         : bars;
       AT
         .attr('x', barX)
@@ -518,7 +518,7 @@ function co2Chart() {
     // decade growth bars (step 1), rising one decade at a time
     const bars = gBars.selectAll('rect');
     const GT = animate
-      ? bars.transition(tr).delay((d, i) => (step === 1 ? i * 55 : 0))
+      ? bars.transition(tr).delay((d, i) => (step === 1 ? i * 95 : 0))
       : bars;
     GT
       .attr('x', d => xYear(d.start) + 1)
@@ -532,7 +532,7 @@ function co2Chart() {
       .text(d => fmt2(d.rate))
       .attr('fill', d => (d.dec >= 2010 ? C.verm : C.ink2));
     const LT = animate
-      ? barLabels.transition(tr).delay((d, i) => (step === 1 ? i * 55 : 0))
+      ? barLabels.transition(tr).delay((d, i) => (step === 1 ? i * 95 : 0))
       : barLabels;
     LT
       .attr('x', d => (xYear(d.start) + xYear(d.end)) / 2)
@@ -545,7 +545,7 @@ function co2Chart() {
     const ST = animate
       ? dots.transition(tr)
           .ease(step === 2 ? POP : EASE)
-          .delay((d, i) => (step === 2 ? i * 4.5 : 0))
+          .delay((d, i) => (step === 2 ? i * 8 : 0))
       : dots;
     ST
       .attr('cx', d => (step === 2 ? xPpm(d.ppm) : xYear(d.year)))
@@ -756,7 +756,7 @@ function iceChart() {
     const bars = gBars.selectAll('rect');
     const show = step === 2;
     const BT = animate
-      ? bars.transition(tr).delay((d, i) => (show ? Math.min(i * 6, 300) : 0))
+      ? bars.transition(tr).delay((d, i) => (show ? Math.min(i * 11, 480) : 0))
       : bars;
     BT
       .attr('x', d => x(d.year) - barW() / 2)
@@ -939,9 +939,9 @@ function initParallax() {
       if (r.bottom < -40 || r.top > vh + 40) continue;
       const t = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // −0.5 … 0.5
       const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 → 1
-      const scale = 1.03 + p * 0.09; // slow push-in, always inside the frame
+      const scale = 1.02 + p * 0.16; // clear push-in, always inside the frame
       img.style.transform =
-        `translate3d(0, ${(-t * 10).toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
+        `translate3d(0, ${(-t * 14).toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
     }
   };
 }
