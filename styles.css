@@ -83,6 +83,7 @@ table.data-table td, table.data-table th {
 }
 .nav-links { display: flex; gap: 1.4rem; }
 .nav-links a {
+  position: relative;
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -91,12 +92,22 @@ table.data-table td, table.data-table th {
   color: var(--ink-3);
   text-decoration: none;
   padding: 0.2rem 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: color 0.35s var(--ease-out);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-out);
 }
 .nav-links a .nav-no { margin-right: 0.45em; color: var(--ink-3); }
 .nav-links a:hover { color: var(--ink); }
-.nav-links a.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-links a.is-active { color: var(--ink); }
+.nav-links a.is-active::after { transform: scaleX(1); }
 .nav-progress {
   position: absolute;
   left: 0; bottom: -1px;
@@ -338,6 +349,7 @@ figcaption { margin-bottom: 0.4rem; }
   object-fit: cover;
   display: block;
   will-change: transform;
+  transform-origin: 50% 50%;   /* the scroll-zoom pushes in from center */
 }
 .fullbleed-credit {
   position: absolute;
@@ -519,15 +531,24 @@ table.data-table td:first-child, table.data-table th:first-child { text-align: l
   .fig-source { display: none; }
 }
 
+/* ── one-shot reveals (added by JS, skipped under reduced motion) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.95s var(--ease-out), transform 0.95s var(--ease-out);
+}
+.reveal.in-view { opacity: 1; transform: none; }
+
 @media (max-width: 56rem) {
   .hero { height: 46vh; }
   .pullquote--photo { min-height: 46vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step, .tip, .topnav, .nav-links a,
-  .masthead > *, .hero, .fig-title, .fig-sub { transition: none; }
+  .step, .tip, .topnav, .nav-links a, .nav-links a::after,
+  .masthead > *, .hero, .fig-title, .fig-sub, .reveal { transition: none; }
   .masthead > *, .hero { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; }
   .fullbleed-media { top: 0; bottom: 0; }
   .fullbleed-media img { will-change: auto; }
 }

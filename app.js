@@ -91,12 +91,15 @@ function showTip(tip, container, px, py, rows) {
   if (left + w > cw - 2) left = px - w - 16;
   let top = py - h - 14;
   if (top < 2) top = py + 18;
-  if (wasHidden) tip.style.transition = 'none';   // don't slide in from the last spot
-  tip.style.transform = `translate3d(${Math.max(2, left)}px, ${top}px, 0)`;
+  const place = `translate3d(${Math.max(2, left)}px, ${top}px, 0)`;
   if (wasHidden) {
+    // appear in place with a soft scale pop, not a slide from the last spot
+    tip.style.transition = 'none';
+    tip.style.transform = place + ' scale(0.94)';
     tip.getBoundingClientRect();
     tip.style.transition = '';
   }
+  tip.style.transform = place;
 }
 
 /* Crossfade a caption swap instead of snapping the text. */
@@ -146,7 +149,9 @@ function renderAnnos(g, specs, step, T) {
       leader.attr('display', 'none');
     }
   });
-  T(groups).attr('opacity', d => (d.steps.includes(step) ? 1 : 0));
+  T(groups)
+    .attr('opacity', d => (d.steps.includes(step) ? 1 : 0))
+    .attr('transform', d => (d.steps.includes(step) ? 'translate(0,0)' : 'translate(0,7)'));
   groups.style('pointer-events', 'none');
 }
 
@@ -918,7 +923,9 @@ function initNav() {
   };
 }
 
-/* ── parallax on full-bleed media (scroll-linked, subtle) ── */
+/* ── parallax + slow zoom on full-bleed media ──────────────
+   Inside its clipped frame each image drifts (parallax) and gently
+   scales up as the band travels through the viewport. */
 
 function initParallax() {
   if (REDUCED) return () => {};
@@ -931,9 +938,28 @@ function initParallax() {
       const r = fb.getBoundingClientRect();
       if (r.bottom < -40 || r.top > vh + 40) continue;
       const t = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // −0.5 … 0.5
-      img.style.transform = `translate3d(0, ${(-t * 11).toFixed(3)}%, 0)`;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 → 1
+      const scale = 1.03 + p * 0.09; // slow push-in, always inside the frame
+      img.style.transform =
+        `translate3d(0, ${(-t * 10).toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
     }
   };
+}
+
+/* ── one-shot reveals: pull quotes & part headers rise in ── */
+
+function initReveals() {
+  if (REDUCED) return;
+  const els = document.querySelectorAll('h2.part, .pullquote p');
+  els.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in-view');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
 }
 
 /* ── photo fallback: a band with no image reverts to paper ─ */
@@ -965,6 +991,7 @@ buildTables();
 
 const updateProgress = initNav();
 const updateParallax = initParallax();
+initReveals();
 let scrollTicking = false;
 function onScroll() {
   if (scrollTicking) return;
